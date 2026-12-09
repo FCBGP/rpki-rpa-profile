@@ -89,7 +89,7 @@ informative:
 
 --- abstract
 
-This document defines a Cryptographic Message Syntax (CMS) protected content type for Route Path Authorizations (RPA) objects used in Resource Public Key Infrastructure (RPKI). An RPA is a digitally signed object that provides a means of verifying whether an IP address block is received from `AS a` to `AS b` and announced from `AS b` to `AS c`. When validated, an RPA's eContent can be used for the detection and mitigation of route hijacking, especially providing protection for the AS_PATH attribute in BGP-UPDATE. This object is a variant of the aut-num object in the Internet Routing Registry (IRR).
+This document defines a Cryptographic Message Syntax (CMS) protected content type for Route Path Authorization (RPA) objects in the Resource Public Key Infrastructure (RPKI). An RPA object is a signed statement made by the holder of an Autonomous System (AS) identifier that describes the AS-level route-propagation authorizations it is willing to publish. The statement identifies permitted upstream and downstream ASes and may constrain the origin ASes and IP prefixes associated with the authorized propagation. This document specifies the RPA content syntax, its validation procedure, and the semantics of its fields. An RPA is an authorization declaration; it does not prove the operational existence of an inter-AS connection, establish a mutually agreed relationship, or prove that a route was actually propagated through the declared ASes.
 
 --- middle
 
@@ -113,7 +113,7 @@ To complete the specification of the RPA (see {{Section 4 of RFC6488}}), this do
 2.  The ASN.1 syntax for the RPA content, which is the payload signed by the BGP speaker. The RPA content is encoded using the ASN.1 {{X.680}} Distinguished Encoding Rules (DER) {{X.690}}.
 3.  The steps required to validate an RPA beyond the validation steps specified in {{RFC6488}}.
 
-The sole purpose of this document is to define a signed RPKI object that can be used to express route path authorization information. This document does not attempt to:
+The purpose of this document is to define a signed RPKI object that can be used to express route path authorization information. This document does not attempt to:
 
 * define a complete AS_PATH validation procedure;
 * define routing policy evaluation procedures;
